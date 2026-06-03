@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriNut AI — AI Automation for Growing Businesses</title>
+<meta name="description" content="We build custom AI chatbots, WhatsApp bots, lead qualification systems, and business automations tailored to your business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────── RESET & ROOT ─────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--bg2:#0a0a12;--bg3:#0f0f1a;
+  --purple:#7c3aed;--purple-light:#a78bfa;--blue:#2563eb;--blue-light:#60a5fa;--cyan:#06b6d4;
+  --white:#fff;--text:#e2e8f0;--muted:#94a3b8;
+  --border:rgba(124,58,237,0.18);--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+  --grad:linear-gradient(135deg,#7c3aed,#2563eb);--grad2:linear-gradient(135deg,#a78bfa,#60a5fa);
+  --shadow:0 0 60px rgba(124,58,237,0.15);
+  /* ── EASY EDITS ──────────────────────────────────────────────────────
+     Change these to update the agency name, contact info, or backend URL
+     ─────────────────────────────────────────────────────────────────── */
+  --agency-name: "TriNut AI";
+  --backend-url: "http://localhost:3001";
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* ─────────────────────────── NAV ─────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:68px;backdrop-filter:blur(20px);background:rgba(5,5,8,0.85);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--grad);color:#fff;border:none;padding:.55rem 1.3rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.88rem;cursor:pointer;transition:all .3s;box-shadow:0 0 20px rgba(124,58,237,0.25);text-decoration:none}
+.nav-cta:hover{box-shadow:0 0 35px rgba(124,58,237,0.45);transform:translateY(-1px)}
+.nav-mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.nav-mobile-toggle span{width:22px;height:2px;background:var(--muted);border-radius:2px;transition:all .3s}
+
+/* ─────────────────────────── HERO ─────────────────────────── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 6% 80px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.2}
+.orb1{width:550px;height:550px;background:#7c3aed;top:-150px;left:-80px}
+.orb2{width:450px;height:450px;background:#2563eb;bottom:-180px;right:-80px}
+.orb3{width:280px;height:280px;background:#06b6d4;top:55%;left:50%;transform:translate(-50%,-50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-content{position:relative;z-index:1;max-width:860px}
+
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.28);border-radius:50px;padding:.38rem 1rem;font-size:.78rem;color:var(--purple-light);margin-bottom:1.8rem;font-weight:500}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:blink 2.5s infinite}
+
+h1.title{font-size:clamp(2.2rem,5.2vw,4.6rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:#fff;margin-bottom:1.4rem}
+.grad-text{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(.95rem,1.7vw,1.2rem);color:var(--muted);max-width:620px;margin:0 auto 2.2rem;font-weight:300;line-height:1.75}
+
+.hero-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-main{background:var(--grad);color:#fff;border:none;padding:.85rem 1.9rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.95rem;cursor:pointer;transition:all .3s;box-shadow:0 0 25px rgba(124,58,237,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:.45rem}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(124,58,237,0.55)}
+.btn-ghost{background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.14);padding:.85rem 1.9rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.95rem;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.28)}
+
+/* CHATBOT MOCKUP */
+.chatbot-float{display:flex;justify-content:center}
+.chat-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:1.1rem;width:340px;backdrop-filter:blur(20px);box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.chat-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.chat-av{width:34px;height:34px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+.chat-av-name{font-family:'Syne',sans-serif;font-weight:600;font-size:.85rem;color:#fff}
+.online{font-size:.72rem;color:#10b981;display:flex;align-items:center;gap:.3rem}
+.online::before{content:'';width:5px;height:5px;border-radius:50%;background:#10b981;display:inline-block}
+.msgs{display:flex;flex-direction:column;gap:.6rem}
+.msg{border-radius:11px;padding:.62rem .9rem;font-size:.8rem;max-width:86%;line-height:1.5}
+.bot{background:rgba(124,58,237,0.14);border:1px solid rgba(124,58,237,0.2);color:var(--text);align-self:flex-start}
+.usr{background:var(--grad);color:#fff;align-self:flex-end}
+
+/* ─────────────────────────── SECTION SHELL ─────────────────────────── */
+section{padding:96px 6%}
+.tag{display:inline-block;background:rgba(124,58,237,0.11);border:1px solid rgba(124,58,237,0.24);color:var(--purple-light);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .85rem;border-radius:50px;margin-bottom:.9rem}
+.sec-title{font-size:clamp(1.8rem,3.8vw,2.85rem);font-weight:800;line-height:1.12;color:#fff;margin-bottom:.9rem;letter-spacing:-.02em}
+.sec-sub{color:var(--muted);font-size:1rem;max-width:540px;font-weight:300;line-height:1.75}
+.tc{text-align:center}.tc .sec-sub{margin:0 auto}
+
+/* ─────────────────────────── SERVICES ─────────────────────────── */
+#services{background:var(--bg2)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;margin-top:2.8rem}
+.svc-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:1.8rem;position:relative;overflow:hidden;transition:all .3s}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .3s}
+.svc-card:hover{background:var(--glass2);border-color:rgba(124,58,237,0.32);transform:translateY(-4px);box-shadow:0 20px 50px rgba(124,58,237,0.1)}
+.svc-card:hover::before{opacity:1}
+.svc-ico{width:48px;height:48px;border-radius:12px;background:rgba(124,58,237,0.13);border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.1rem}
+.svc-card h3{font-size:1.1rem;color:#fff;margin-bottom:.6rem}
+.svc-card p{color:var(--muted);font-size:.87rem;line-height:1.65}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
+.st{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.17);border-radius:50px;padding:.18rem .65rem;font-size:.73rem;color:var(--purple-light)}
+
+/* ─────────────────────────── HOW WE WORK ─────────────────────────── */
+.proc-row{display:flex;gap:0;margin-top:2.8rem;position:relative;flex-wrap:wrap}
+.proc-line{position:absolute;top:27px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--purple) 30%,var(--blue) 70%,transparent);opacity:.35}
+.proc-step{flex:1;min-width:160px;text-align:center;padding:0 .6rem;position:relative;z-index:1}
+.step-n{width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;box-shadow:0 0 18px rgba(124,58,237,0.35)}
+.proc-step h4{font-size:.95rem;color:#fff;margin-bottom:.4rem}
+.proc-step p{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+/* ─────────────────────────── WHAT WE BUILD FOR ─────────────────────────── */
+#industries{background:var(--bg2)}
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2.5rem}
+.ind-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.2rem;display:flex;align-items:center;gap:.8rem;transition:all .3s}
+.ind-card:hover{background:var(--glass2);border-color:rgba(124,58,237,0.3);transform:translateY(-2px)}
+.ind-ico{font-size:1.4rem;flex-shrink:0}
+.ind-card span{font-size:.88rem;color:var(--text);font-weight:500}
+
+/* ─────────────────────────── HONEST SECTION ─────────────────────────── */
+#honest{text-align:center}
+.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.5rem}
+.honest-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:1.6rem;text-align:left;transition:all .3s}
+.honest-card:hover{background:var(--glass2)}
+.honest-card h4{font-size:.98rem;color:#fff;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.honest-card p{font-size:.85rem;color:var(--muted);line-height:1.65}
+
+/* ─────────────────────────── FAQ ─────────────────────────── */
+.faq-wrap{max-width:720px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:.7rem}
+.faq-item{background:var(--glass);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.faq-q{padding:1.1rem 1.4rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;color:#fff;font-size:.92rem;transition:background .2s;user-select:none;gap:1rem}
+.faq-q:hover{background:var(--glass2)}
+.faq-tog{width:22px;height:22px;border-radius:50%;background:rgba(124,58,237,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.78rem;color:var(--purple-light);transition:transform .3s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 1.4rem;font-size:.88rem;color:var(--muted);line-height:1.75}
+.faq-item.open .faq-a{max-height:240px;padding:0 1.4rem 1.1rem}
+.faq-item.open .faq-tog{transform:rotate(45deg);background:rgba(124,58,237,0.3)}
+
+/* ─────────────────────────── CONTACT / FORM ─────────────────────────── */
+#contact{background:var(--bg2)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;max-width:1100px;margin:0 auto}
+.contact-left h3{font-size:1.55rem;color:#fff;line-height:1.35;margin-bottom:.9rem}
+.contact-left p{color:var(--muted);font-size:.95rem;line-height:1.75;margin-bottom:2rem}
+.c-details{display:flex;flex-direction:column;gap:.9rem}
+.c-row{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text)}
+.c-ico{width:36px;height:36px;border-radius:9px;background:rgba(124,58,237,0.11);border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+
+/* FORM */
+.cf{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:2.2rem;backdrop-filter:blur(20px)}
+.cf h4{font-family:'Syne',sans-serif;color:#fff;margin-bottom:1.4rem;font-size:1.1rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:.7rem .9rem;color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:all .2s;resize:vertical}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(148,163,184,0.4)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
+.fg select option{background:#0a0a12;color:#fff}
+.fg textarea{min-height:110px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.submit-btn{width:100%;padding:.85rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.95rem;cursor:pointer;background:var(--grad);color:#fff;border:none;transition:all .3s;box-shadow:0 0 20px rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 35px rgba(124,58,237,0.5)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:.65rem}
+.form-msg{padding:.8rem 1rem;border-radius:9px;font-size:.87rem;margin-bottom:1rem;display:none}
+.form-msg.success{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;display:block}
+.form-msg.error{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#fca5a5;display:block}
+.field-error{font-size:.76rem;color:#fca5a5;margin-top:.25rem;display:none}
+
+/* ─────────────────────────── FOOTER ─────────────────────────── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:56px 6% 28px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.foot-brand p{color:var(--muted);font-size:.87rem;margin-top:.7rem;max-width:270px;line-height:1.7}
+.foot-col h5{font-family:'Syne',sans-serif;font-size:.84rem;font-weight:700;color:#fff;margin-bottom:.9rem;letter-spacing:.05em}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.foot-col a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .2s}
+.foot-col a:hover{color:var(--purple-light)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.8rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+.socials{display:flex;gap:.5rem}
+.soc{width:34px;height:34px;border-radius:8px;background:var(--glass);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);text-decoration:none;transition:all .2s}
+.soc:hover{background:var(--glass2);border-color:rgba(124,58,237,0.3);color:var(--purple-light)}
+
+/* ─────────────────────────── ANIMATIONS ─────────────────────────── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+/* ─────────────────────────── RESPONSIVE ─────────────────────────── */
+@media(max-width:900px){
+  .contact-wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .nav-mobile-toggle{display:flex}
+  .fr{grid-template-columns:1fr}
+  section{padding:72px 5%}
+  .proc-line{display:none}
+}
+@media(max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  .chat-card{width:100%;max-width:340px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#">TriNut AI</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#industries">Who We Help</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <div class="nav-mobile-toggle" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>Custom AI Automation for Growing Businesses</div>
+
+    <h1 class="title">AI Employees That Work<br><span class="grad-text">24/7 So Your Team</span><br>Doesn't Have To</h1>
+
+    <p class="hero-sub">We build custom AI chatbots, lead qualification bots, WhatsApp automations, and customer support agents — so your business never misses a lead, even while you sleep.</p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-main">Let's Talk →</a>
+      <a href="#services" class="btn-ghost">See What We Build</a>
+    </div>
+
+    <!-- Chatbot demo -->
+    <div class="chatbot-float fu">
+      <div class="chat-card">
+        <div class="chat-head">
+          <div class="chat-av">AI</div>
+          <div>
+            <div class="chat-av-name">Your AI Assistant</div>
+            <div class="online">Responding instantly, always</div>
+          </div>
+        </div>
+        <div class="msgs">
+          <div class="msg usr">Hi, I'm looking for a service package.</div>
+          <div class="msg bot">Hi! Happy to help. What's your budget range, and which service are you most interested in?</div>
+          <div class="msg usr">Around $500/month — I need lead follow-up automation.</div>
+          <div class="msg bot">Great fit. Want me to book a quick call so we can walk through exactly what that would look like for your business?</div>
+          <div class="msg bot" style="color:#10b981;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);font-size:.75rem">✓ Call booked — calendar invite sent!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section id="services">
+  <div class="tc fu">
+    <span class="tag">What We Build</span>
+    <h2 class="sec-title">Custom AI Systems,<br>Built Around Your Business</h2>
+    <p class="sec-sub">We don't sell off-the-shelf tools. Every system is built specifically for how your business works.</p>
+  </div>
+  <div class="grid-3">
+    <div class="svc-card fu">
+      <div class="svc-ico">🎯</div>
+      <h3>AI Lead Qualification Bots</h3>
+      <p>Stop spending hours chasing unqualified prospects. Our bots ask the right questions, filter out time-wasters, and pass only ready buyers to your team.</p>
+      <div class="svc-tags"><span class="st">Qualify 24/7</span><span class="st">Auto-score leads</span><span class="st">CRM sync</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.07s">
+      <div class="svc-ico">🤖</div>
+      <h3>AI Customer Support Agents</h3>
+      <p>Handle your most common support queries automatically — FAQs, order status, pricing, scheduling — without adding headcount.</p>
+      <div class="svc-tags"><span class="st">Instant replies</span><span class="st">Knowledge base</span><span class="st">Human escalation</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.14s">
+      <div class="svc-ico">💬</div>
+      <h3>WhatsApp Automation</h3>
+      <p>Turn WhatsApp into a proper sales and support channel. Capture leads, confirm bookings, send reminders, and follow up — all automated.</p>
+      <div class="svc-tags"><span class="st">Lead capture</span><span class="st">Booking flows</span><span class="st">Follow-ups</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.21s">
+      <div class="svc-ico">📅</div>
+      <h3>Appointment Booking AI</h3>
+      <p>Your AI handles the back-and-forth of scheduling — checking availability, confirming, sending reminders, and managing cancellations.</p>
+      <div class="svc-tags"><span class="st">Calendar sync</span><span class="st">Reminders</span><span class="st">Reschedule flows</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.28s">
+      <div class="svc-ico">🧠</div>
+      <h3>Internal AI Assistants</h3>
+      <p>Train an AI on your SOPs, product docs, and internal knowledge. Give your team an always-available expert — no more repeating the same answers.</p>
+      <div class="svc-tags"><span class="st">SOP assistant</span><span class="st">Team onboarding</span><span class="st">Private & secure</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.35s">
+      <div class="svc-ico">⚙️</div>
+      <h3>Workflow Automations</h3>
+      <p>Connect your existing tools and eliminate manual work — CRM updates, follow-up sequences, reporting, and data entry all happen automatically.</p>
+      <div class="svc-tags"><span class="st">Zapier / Make</span><span class="st">CRM flows</span><span class="st">Multi-step logic</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PROCESS ═══════════════════════ -->
+<section id="process">
+  <div class="tc fu">
+    <span class="tag">How It Works</span>
+    <h2 class="sec-title">From First Call to Live AI<br>in a Few Weeks</h2>
+    <p class="sec-sub">A straightforward process — no jargon, no surprises, no hand-waving. Here's exactly how we work.</p>
+  </div>
+  <div class="proc-row fu">
+    <div class="proc-line"></div>
+    <div class="proc-step">
+      <div class="step-n">1</div>
+      <h4>Discovery Call</h4>
+      <p>We learn your workflow, identify your biggest bottlenecks, and figure out what AI can realistically fix.</p>
+    </div>
+    <div class="proc-step">
+      <div class="step-n">2</div>
+      <h4>Scope & Design</h4>
+      <p>We map out conversation flows, integrations, and logic — you see and approve everything before we build.</p>
+    </div>
+    <div class="proc-step">
+      <div class="step-n">3</div>
+      <h4>Build & Test</h4>
+      <p>We build your AI, train it on your data, and run it through real-world scenarios to iron out edge cases.</p>
+    </div>
+    <div class="proc-step">
+      <div class="step-n">4</div>
+      <h4>Deploy</h4>
+      <p>We go live on your chosen channels — website, WhatsApp, or internal tools. Minimal disruption to your team.</p>
+    </div>
+    <div class="proc-step">
+      <div class="step-n">5</div>
+      <h4>Tune & Improve</h4>
+      <p>We review real conversation data, catch gaps, and keep improving. Your AI gets better over time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ WHO WE HELP ═══════════════════════ -->
+<section id="industries">
+  <div class="tc fu">
+    <span class="tag">Who We Work With</span>
+    <h2 class="sec-title">Built for Businesses That<br>Deal With People Every Day</h2>
+    <p class="sec-sub">If your team spends time answering the same questions, chasing leads, or booking appointments — we can help.</p>
+  </div>
+  <div class="ind-grid fu">
+    <div class="ind-card"><div class="ind-ico">🏠</div><span>Real Estate Agencies</span></div>
+    <div class="ind-card"><div class="ind-ico">🏥</div><span>Clinics & Healthcare</span></div>
+    <div class="ind-card"><div class="ind-ico">🎓</div><span>Coaching Institutes</span></div>
+    <div class="ind-card"><div class="ind-ico">📣</div><span>Marketing Agencies</span></div>
+    <div class="ind-card"><div class="ind-ico">🛒</div><span>E-commerce Brands</span></div>
+    <div class="ind-card"><div class="ind-ico">🔧</div><span>Service Businesses</span></div>
+    <div class="ind-card"><div class="ind-ico">🏪</div><span>Local Businesses</span></div>
+    <div class="ind-card"><div class="ind-ico">💼</div><span>B2B Companies</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ HONEST EXPECTATIONS ═══════════════════════ -->
+<section id="honest">
+  <div class="tc fu">
+    <span class="tag">Honest Expectations</span>
+    <h2 class="sec-title">What Working With Us<br>Actually Looks Like</h2>
+    <p class="sec-sub">We're a small, focused team. Here's what that means for you.</p>
+  </div>
+  <div class="honest-grid fu">
+    <div class="honest-card">
+      <h4>✅ You'll get direct access to us</h4>
+      <p>No account managers or ticketing systems. You'll work directly with the people building your AI — faster decisions, clearer communication.</p>
+    </div>
+    <div class="honest-card">
+      <h4>✅ We move fast</h4>
+      <p>Being small means we're not sitting in meetings all day. Most projects move from scoping to a working prototype in under two weeks.</p>
+    </div>
+    <div class="honest-card">
+      <h4>✅ We'll be upfront if AI isn't the right fit</h4>
+      <p>Not every problem needs AI. If we think a simpler tool or process change would serve you better, we'll say so — before you pay anything.</p>
+    </div>
+    <div class="honest-card">
+      <h4>⚠️ We're selective about projects</h4>
+      <p>We take on a limited number of clients at a time so we can do good work. If we're at capacity, we'll tell you honestly and give you a realistic timeline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FAQ ═══════════════════════ -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="tc fu">
+    <span class="tag">FAQ</span>
+    <h2 class="sec-title">Common Questions</h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does it take to build and launch an AI bot? <span class="faq-tog">+</span></div>
+      <div class="faq-a">Simpler bots — like a WhatsApp lead capture or a FAQ bot — are typically live within 5–10 days. More complex systems with CRM integrations, multi-step flows, or custom AI training usually take 2–4 weeks. We'll give you a clear timeline after our first call.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">Do I need any technical skills to use or manage the AI? <span class="faq-tog">+</span></div>
+      <div class="faq-a">None at all. We handle the technical side entirely. Once deployed, most clients interact with their AI through a simple dashboard or just check in with us when they want changes. No coding, no configurations.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">What platforms do you deploy on? <span class="faq-tog">+</span></div>
+      <div class="faq-a">Website chat widget, WhatsApp Business API, Facebook Messenger, Instagram DMs, and Telegram are the most common. We can also build internal tools that connect to Slack, Notion, or your CRM. If you have a specific platform in mind, ask us — we've likely worked with it.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">Can the AI handle languages other than English? <span class="faq-tog">+</span></div>
+      <div class="faq-a">Yes. The underlying models we use support Hindi, Arabic, Spanish, French, and dozens of other languages. We can set up automatic language detection so the bot responds in whatever language the user writes in.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">What happens when the AI doesn't know the answer? <span class="faq-tog">+</span></div>
+      <div class="faq-a">We design clear escalation paths into every bot. When the AI isn't confident, it tells the user it's connecting them to a person, captures their details, and notifies your team. Users never hit a dead end.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">How is my business data handled? <span class="faq-tog">+</span></div>
+      <div class="faq-a">We treat client data carefully. Any documents or information you share with us to train the AI stays private to your system — we don't use it to train other clients' bots. We can discuss specific data handling arrangements, including NDAs, before we start.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">What do you charge? <span class="faq-tog">+</span></div>
+      <div class="faq-a">Pricing depends on complexity and scope. We'll give you a clear, itemised quote after understanding your requirements — no vague estimates. We offer both one-time builds and ongoing monthly plans for clients who want continued support and optimisation.</div>
+    </div>
+    <div class="faq-item fu">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I make changes to the bot after it's live? <span class="faq-tog">+</span></div>
+      <div class="faq-a">Yes — and you should expect to. After seeing how real users interact with your AI, there are almost always tweaks that improve it. Clients on our ongoing plan get unlimited change requests; one-time build clients get a revision window after launch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left fu">
+      <span class="tag">Get in Touch</span>
+      <h3>Tell Us About Your Business<br>and What You're Trying to Fix</h3>
+      <p>Fill out the form and we'll get back to you within one business day. There's no pitch or hard sell — just an honest conversation about whether we can actually help.</p>
+      <div class="c-details">
+        <div class="c-row"><div class="c-ico">📧</div><span>hello@trinutai.com</span></div>
+        <div class="c-row"><div class="c-ico">💬</div><span>WhatsApp: +91 98765 43210</span></div>
+        <div class="c-row"><div class="c-ico">🌍</div><span>Based in India · Working globally</span></div>
+      </div>
+    </div>
+
+    <div class="cf fu" style="transition-delay:.12s">
+      <h4>Send Us a Message</h4>
+
+      <!-- Status messages -->
+      <div id="form-success" class="form-msg success" style="display:none">
+        ✓ Message received! We'll get back to you within one business day.
+      </div>
+      <div id="form-error" class="form-msg error" style="display:none"></div>
+
+      <form id="contact-form" novalidate>
+        <div class="fr">
+          <div class="fg">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name">
+            <div class="field-error" id="err-name"></div>
+          </div>
+          <div class="fg">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email">
+            <div class="field-error" id="err-email"></div>
+          </div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label for="company">Company / Business Name</label>
+            <input type="text" id="company" name="company" placeholder="Optional">
+          </div>
+          <div class="fg">
+            <label for="industry">Your Industry</label>
+            <select id="industry" name="industry">
+              <option value="">Select…</option>
+              <option>Real Estate</option>
+              <option>Clinic / Healthcare</option>
+              <option>Coaching / Education</option>
+              <option>Marketing Agency</option>
+              <option>E-commerce</option>
+              <option>Local Business</option>
+              <option>B2B / SaaS</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label for="message">What are you trying to solve?</label>
+          <textarea id="message" name="message" placeholder="Describe what's taking too much time, costing you leads, or keeping your team busy with repetitive tasks…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span id="btn-text">Send Message →</span>
+        </button>
+        <p class="form-note">No spam. No commitment. Just a conversation.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="nav-logo" href="#">TriNut AI</a>
+      <p>We build AI automation systems that help growing businesses save time, capture more leads, and serve customers better.</p>
+      <div class="socials" style="margin-top:1rem">
+        <a class="soc" href="#" aria-label="LinkedIn">in</a>
+        <a class="soc" href="#" aria-label="X / Twitter">𝕏</a>
+        <a class="soc" href="#" aria-label="Instagram">ig</a>
+        <a class="soc" href="#" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Lead Qualification Bots</a></li>
+        <li><a href="#services">Customer Support AI</a></li>
+        <li><a href="#services">WhatsApp Automation</a></li>
+        <li><a href="#services">Appointment Booking</a></li>
+        <li><a href="#services">Internal AI Assistants</a></li>
+        <li><a href="#services">Workflow Automations</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Industries</h5>
+      <ul>
+        <li><a href="#industries">Real Estate</a></li>
+        <li><a href="#industries">Healthcare</a></li>
+        <li><a href="#industries">Coaching & Education</a></li>
+        <li><a href="#industries">Marketing Agencies</a></li>
+        <li><a href="#industries">E-commerce</a></li>
+        <li><a href="#industries">Local Businesses</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#process">How We Work</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 TriNut AI. All rights reserved.</span>
+    <span style="color:rgba(148,163,184,0.4)">hello@trinutai.com</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+// ── CONFIG — change BACKEND_URL to your server address ──────────────────────
+const BACKEND_URL = 'http://localhost:3001';
+// ────────────────────────────────────────────────────────────────────────────
+
+// Scroll-reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+// FAQ accordion
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+// Mobile menu (simple toggle)
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (!links) return;
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '68px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'rgba(5,5,8,0.97)';
+  links.style.padding = '1.5rem 6%';
+  links.style.borderBottom = '1px solid rgba(124,58,237,0.18)';
+}
+
+// ── Form submission ──────────────────────────────────────────────────────────
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  clearErrors();
+
+  const name     = document.getElementById('name').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const company  = document.getElementById('company').value.trim();
+  const industry = document.getElementById('industry').value;
+  const message  = document.getElementById('message').value.trim();
+
+  // Client-side validation
+  let valid = true;
+  if (!name || name.length < 2) { showFieldError('err-name', 'Please enter your name.'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('err-email', 'Please enter a valid email.'); valid = false; }
+  if (!valid) return;
+
+  // Submit
+  const btn = document.getElementById('submit-btn');
+  const btnText = document.getElementById('btn-text');
+  btn.disabled = true;
+  btnText.textContent = 'Sending…';
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, company, industry, message }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok && data.ok) {
+      // Success
+      document.getElementById('form-success').style.display = 'block';
+      document.getElementById('contact-form').style.display = 'none';
+    } else {
+      // Server validation errors
+      const msg = data.errors ? data.errors.join(' ') : (data.error || 'Something went wrong. Please try again.');
+      showFormError(msg);
+      btn.disabled = false;
+      btnText.textContent = 'Send Message →';
+    }
+  } catch (err) {
+    // Network error — backend not reachable
+    showFormError('Could not connect to the server. Please email us directly at hello@trinutai.com');
+    btn.disabled = false;
+    btnText.textContent = 'Send Message →';
+    console.error('Form submission error:', err);
+  }
+});
+
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function showFormError(msg) {
+  const el = document.getElementById('form-error');
+  el.textContent = '⚠ ' + msg;
+  el.style.display = 'block';
+}
+
+function clearErrors() {
+  document.querySelectorAll('.field-error').forEach(el => { el.style.display = 'none'; el.textContent = ''; });
+  document.getElementById('form-error').style.display = 'none';
+  document.getElementById('form-success').style.display = 'none';
+}
+</script>
+</body>
+</html>
